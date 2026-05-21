@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Form phim</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+      <div class="card shadow border-0">
+
+        <div class="card-body p-4">
+
+          <h2 class="mb-4 text-center fw-bold">
+            Form phim
+          </h2>
+
+          <form th:action="@{/admin/movies/save}"
+                method="post"
+                th:object="${movie}">
+
+            <input type="hidden" th:field="*{id}">
+
+            <!-- Tên phim -->
+            <div class="mb-3">
+
+              <label class="form-label">
+                Tên phim
+              </label>
+
+              <input type="text"
+                     th:field="*{title}"
+                     class="form-control"
+                     th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''"
+                     placeholder="Nhập tên phim">
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('title')}"
+                   th:errors="*{title}">
+              </div>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Mô tả
+              </label>
+
+              <textarea th:field="*{descriptions}"
+                        rows="4"
+                        class="form-control"
+                        th:classappend="${#fields.hasErrors('descriptions')} ? 'is-invalid' : ''"
+                        placeholder="Nhập mô tả phim">
+              </textarea>
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('descriptions')}"
+                   th:errors="*{descriptions}">
+              </div>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Thời lượng
+              </label>
+
+              <input type="number"
+                     th:field="*{durations}"
+                     class="form-control"
+                     th:classappend="${#fields.hasErrors('durations')} ? 'is-invalid' : ''"
+                     placeholder="Ví dụ: 120">
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('durations')}"
+                   th:errors="*{durations}">
+              </div>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Poster URL
+              </label>
+
+              <input type="text"
+                     th:field="*{urlImg}"
+                     class="form-control"
+                     th:classappend="${#fields.hasErrors('urlImg')} ? 'is-invalid' : ''"
+                     placeholder="Dán link ảnh">
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('urlImg')}"
+                   th:errors="*{urlImg}">
+              </div>
+
+            </div>
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Thể loại
+              </label>
+
+              <select th:field="*{genres}"
+                      multiple
+                      class="form-select"
+                      th:classappend="${#fields.hasErrors('genres')} ? 'is-invalid' : ''">
+
+                <option th:each="g : ${genres}"
+                        th:value="${g.id}"
+                        th:text="${g.name}">
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('genres')}"
+                   th:errors="*{genres}">
+              </div>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Giá vé
+              </label>
+
+              <input type="number"
+                     th:field="*{price}"
+                     class="form-control"
+                     th:classappend="${#fields.hasErrors('price')} ? 'is-invalid' : ''"
+                     placeholder="Ví dụ: 90000">
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('price')}"
+                   th:errors="*{price}">
+              </div>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+              <button type="submit"
+                      class="btn btn-success">
+                Lưu phim
+              </button>
+
+              <a href="/admin/movies"
+                 class="btn btn-secondary">
+                Quay lại
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
